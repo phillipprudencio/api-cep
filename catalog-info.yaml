@@ -31,3 +31,5 @@ spec:
   owner: user:default/guest
   providesApis:
     - api-cep
+spec:
+  owner: group:default/team-cep    
