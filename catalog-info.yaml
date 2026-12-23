@@ -28,7 +28,6 @@ metadata:
 spec:
   type: service
   lifecycle: experimental
-  owner: user:default/guest
+  owner: group:default/team-cep   #user:default/guest
   providesApis:
     - api-cep
-  owner: group:default/team-cep    
