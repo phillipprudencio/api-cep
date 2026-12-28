@@ -13,6 +13,7 @@ metadata:
     - experimental
   annotations:
     github.com/project-slug: phillipprudencio/api-cep
+    backstage.io/techdocs-ref: dir:.
   links:
     - url: https://github.com/phillipprudencio/api-cep
       title: Repositório (GitHub)
