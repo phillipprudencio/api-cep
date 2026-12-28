@@ -1,0 +1,5 @@
+site_name: "API de CEP"
+nav:
+  - Home: index.md
+plugins:
+  - techdocs-core
