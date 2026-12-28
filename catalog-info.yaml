@@ -36,8 +36,8 @@ spec:
   providesApis:
     - api-cep
   dependsOn:
-    - resource:default/viacep-api
----
+    - resource:default/viacep
+    
 apiVersion: backstage.io/v1alpha1
 kind: Resource
 metadata:
