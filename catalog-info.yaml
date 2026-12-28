@@ -11,10 +11,8 @@ metadata:
     - docker
     - backend
     - experimental
-
   annotations:
     github.com/project-slug: phillipprudencio/api-cep
-
   links:
     - url: https://github.com/phillipprudencio/api-cep
       title: Repositório (GitHub)
@@ -32,12 +30,13 @@ metadata:
 spec:
   type: service
   lifecycle: experimental
-  owner: group:default/team-cep   #user:default/guest
+  owner: group:default/team-cep
   providesApis:
-    - api-cep
+    - api:default/api-cep
   dependsOn:
     - resource:default/viacep
----    
+
+---
 apiVersion: backstage.io/v1alpha1
 kind: Resource
 metadata:
@@ -54,4 +53,48 @@ metadata:
       icon: web
 spec:
   type: external-service
-  owner: group:default/team-cep    
+  owner: group:default/team-cep
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: api-cep
+  title: API de CEP
+  description: API REST para consulta de endereços por CEP
+  tags:
+    - rest
+    - fastapi
+    - python
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:default/team-cep
+  definition: |
+    openapi: 3.0.3
+    info:
+      title: API de CEP
+      version: 1.0.0
+      description: API para consulta de endereços via ViaCEP
+    servers:
+      - url: http://localhost:8000
+    paths:
+      /cep/{cep}:
+        get:
+          summary: Consultar endereço por CEP
+          parameters:
+            - name: cep
+              in: path
+              required: true
+              schema:
+                type: string
+              example: "01001000"
+          responses:
+            '200':
+              description: Endereço encontrado
+            '400':
+              description: CEP inválido
+            '404':
+              description: CEP não encontrado
+            '502':
+              description: Falha na consulta ao ViaCEP
