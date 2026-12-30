@@ -14,6 +14,7 @@ metadata:
   annotations:
     github.com/project-slug: phillipprudencio/api-cep
     backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id : api-cep
   links:
     - url: https://github.com/phillipprudencio/api-cep
       title: Repositório (GitHub)
